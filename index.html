@@ -1,0 +1,152 @@
+<meta name='viewport' content='width=device-width, initial-scale=1'/><!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<title>CSS Demo</title>
+<style>
+  body { font-family: sans-serif; margin: 20px; }
+
+  /* ========== FLEX ========== */
+  .flex { display: flex; gap: 10px; margin-bottom: 30px; }
+  .flex div {
+    background: #3b82f6; color: #fff; padding: 20px;
+    flex: 1; text-align: center; border-radius: 8px;
+  }
+
+  /* ========== GRID ========== */
+  .grid {
+    display: grid; gap: 10px;
+    grid-template-columns: repeat(3, 1fr);
+    margin-bottom: 30px;
+  }
+  .grid div {
+    background: #10b981; color: #fff; padding: 20px;
+    text-align: center; border-radius: 8px;
+  }
+
+  /* ========== ФИЛЬТР (checkbox hack) ========== */
+  .filter-wrap { margin-bottom: 30px; }
+  .filter-wrap input { display: none; }
+  .filter-wrap label {
+    padding: 6px 14px; margin-right: 6px; cursor: pointer;
+    background: #e5e7eb; border-radius: 6px; font-size: 14px;
+  }
+  .filter-wrap input:checked + label { background: #6366f1; color: #fff; }
+
+  .cards { display: flex; gap: 10px; flex-wrap: wrap; margin-top: 12px; }
+  .cards .card {
+    width: 120px; height: 80px; display: flex; align-items: center;
+    justify-content: center; border-radius: 8px; color: #fff; font-weight: 700;
+  }
+  .cards .card.red   { background: #ef4444; }
+  .cards .card.blue  { background: #3b82f6; }
+  .cards .card.green { background: #10b981; }
+
+  #f-all:checked ~ .cards .card { display: flex; }
+  #f-red:checked  ~ .cards .card        { display: none; }
+  #f-red:checked  ~ .cards .card.red    { display: flex; }
+  #f-blue:checked ~ .cards .card        { display: none; }
+  #f-blue:checked ~ .cards .card.blue   { display: flex; }
+  #f-green:checked~ .cards .card        { display: none; }  #f-green:checked~ .cards .card.green  { display: flex; }
+
+  /* ========== СОРТИРОВКА ========== */
+  .sort-wrap { margin-bottom: 30px; }
+  .sort-wrap input { display: none; }
+  .sort-wrap label {
+    padding: 6px 14px; margin-right: 6px; cursor: pointer;
+    background: #e5e7eb; border-radius: 6px; font-size: 14px;
+  }
+  .sort-wrap input:checked + label { background: #f59e0b; color: #fff; }
+
+  .sort-list { display: flex; flex-direction: column; gap: 8px; margin-top: 12px; }
+  .sort-list .item {
+    padding: 12px; background: #f3f4f6; border-radius: 8px; font-size: 14px;
+  }
+  /* порядок по умолчанию: A B C */
+
+  #s-desc:checked ~ .sort-list .item:nth-child(1) { order: 3; }
+  #s-desc:checked ~ .sort-list .item:nth-child(2) { order: 2; }
+  #s-desc:checked ~ .sort-list .item:nth-child(3) { order: 1; }
+
+  /* ========== СЛАЙДЕР (radio hack) ========== */
+  .slider { position: relative; overflow: hidden; max-width: 400px; margin-bottom: 30px; }
+  .slider input { display: none; }
+  .slider .slides { display: flex; transition: transform .4s; }
+  .slider .slide {
+    min-width: 100%; height: 200px; display: flex; align-items: center;
+    justify-content: center; font-size: 24px; font-weight: 700; color: #fff;
+  }
+  .slider .slide:nth-child(1) { background: #ef4444; }
+  .slider .slide:nth-child(2) { background: #3b82f6; }
+  .slider .slide:nth-child(3) { background: #10b981; }
+
+  #p1:checked ~ .slides { transform: translateX(0); }
+  #p2:checked ~ .slides { transform: translateX(-100%); }
+  #p3:checked ~ .slides { transform: translateX(-200%); }
+
+  .slider .dots { text-align: center; margin-top: 8px; }
+  .slider .dots label {
+    display: inline-block; width: 12px; height: 12px; border-radius: 50%;
+    background: #ccc; margin: 0 4px; cursor: pointer;
+  }
+  #p1:checked ~ .dots label:nth-child(1),
+  #p2:checked ~ .dots label:nth-child(2),
+  #p3:checked ~ .dots label:nth-child(3) { background: #333; }
+
+  h2 { margin: 30px 0 8px; font-size: 18px; }
+</style>
+</head>
+<body>
+<h2>Flexbox</h2>
+<div class="flex"><div>1</div><div>2</div><div>3</div></div>
+
+<h2>CSS Grid</h2>
+<div class="grid"><div>A</div><div>B</div><div>C</div><div>D</div><div>E</div><div>F</div></div>
+
+<h2>Фильтрация</h2>
+<div class="filter-wrap">
+  <input type="radio" name="f" id="f-all" checked><label for="f-all">Все</label>
+  <input type="radio" name="f" id="f-red"><label for="f-red">Красные</label>
+  <input type="radio" name="f" id="f-blue"><label for="f-blue">Синие</label>
+  <input type="radio" name="f" id="f-green"><label for="f-green">Зелёные</label>
+
+  <div class="cards">
+    <div class="card red">R1</div>
+    <div class="card blue">B1</div>
+    <div class="card green">G1</div>
+    <div class="card red">R2</div>
+    <div class="card blue">B2</div>
+  </div>
+</div>
+
+<h2>Сортировка</h2>
+<div class="sort-wrap">
+  <input type="radio" name="s" id="s-asc" checked><label for="s-asc">A→Z</label>
+  <input type="radio" name="s" id="s-desc"><label for="s-desc">Z→A</label>
+
+  <div class="sort-list">
+    <div class="item">A -- Яблоко</div>
+    <div class="item">B -- Банан</div>
+    <div class="item">C -- Черешня</div>
+  </div>
+</div>
+
+<h2>Слайдер</h2>
+<div class="slider">
+  <input type="radio" name="p" id="p1" checked>
+  <input type="radio" name="p" id="p2">
+  <input type="radio" name="p" id="p3">
+
+  <div class="slides">
+    <div class="slide">Слайд 1</div>
+    <div class="slide">Слайд 2</div>
+    <div class="slide">Слайд 3</div>
+  </div>
+  <div class="dots">
+    <label for="p1"></label>
+    <label for="p2"></label>
+    <label for="p3"></label>  </div>
+</div>
+
+</body>
+</html>
